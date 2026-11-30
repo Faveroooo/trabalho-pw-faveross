@@ -1,20 +1,26 @@
 <!DOCTYPE html>
+<!-- Define o documento como HTML5 e o idioma principal em português do Brasil. -->
 <html lang="pt-BR">
 <head>
+    <!-- Garante codificação UTF-8 para acentos e emojis em todas as páginas. -->
     <meta charset="UTF-8">
+    <!-- Configura a viewport para que o layout responsivo funcione em celulares, tablets e desktops. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define o título exibido na aba do navegador. -->
     <title>FaveroSS - Futebol</title>
-    <!-- icone da aba -->
+    <!-- Define o ícone (favicon) da aba do navegador usando imagem WebP local. -->
     <link rel="icon" type="image/webp" href="uefa-champions-league.webp">
-    <!-- css do site -->
+    <!-- Vincula a folha de estilos externa responsável pela aparência e responsividade. -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- topo com menu e botao de tema -->
+    <!-- Cabeçalho fixo com logotipo da marca FaveroSS, menu de navegação entre páginas, botão de tema e data atual. -->
     <header>
+        <!-- Link da marca que retorna para a página inicial. -->
         <a class="logo" href="index.html">⚽ Favero<span>SS</span></a>
 
+        <!-- Menu principal de navegação entre as cinco páginas do portal. -->
         <nav>
             <a href="index.html" class="ativo">Início</a>
             <a href="jogadores.html">Jogadores</a>
@@ -23,14 +29,16 @@
             <a href="rank.html">Rankings</a>
         </nav>
 
+        <!-- Área de controles superiores com alternância de tema claro/escuro e data formatada via JS. -->
         <div class="topo-botoes">
             <button id="tema" type="button">☀️ Claro</button>
             <span id="data"></span>
         </div>
     </header>
 
+    <!-- Conteúdo principal da página inicial estruturado em seções temáticas. -->
     <main>
-        <!-- banner de entrada -->
+        <!-- Banner hero com etiqueta, título, chamada descritiva e botões CTA para jogos, Bola de Ouro e modal. -->
         <section class="banner" id="inicio">
             <div class="banner-conteudo">
                 <span class="etiqueta">FUTEBOL É AQUI</span>
@@ -39,30 +47,44 @@
                 <div style="display: flex; gap: 15px; flex-wrap: wrap;">
                     <a class="botao" href="#jogos">Ver jogos de hoje</a>
                     <a class="botao" href="bola%20de%20ouro.html" style="background: rgba(255,255,255,0.2); border: 1px solid white;">Ver Bola de Ouro</a>
+                    <button type="button" id="abrir-modal-destaque" style="background: #eab308; color: #111827;">Destaque da Semana</button>
                 </div>
             </div>
         </section>
 
-        <!-- caixa de busca rápida -->
-        <section class="secao secao-pesquisa">
+        <!-- Seção de busca e filtro interativo com campo de texto, seletor de categoria e botões de ação. -->
+        <section class="secao secao-pesquisa" id="pesquisa-secao">
             <div class="caixa-pesquisa-topo">
-                <h2>🔍 Pesquisar no site</h2>
-                <p class="descricao">Encontre rapidamente o que procura</p>
-                
+                <h2>🔍 Pesquisar e filtrar no site</h2>
+                <p class="descricao">Encontre rapidamente jogadores, vídeos, premiações ou seções do portal.</p>
+
+                <!-- Grupo de controles de pesquisa e filtragem. -->
                 <div class="input-grupo-pesquisa">
-                    <input type="text" id="pesquisa" placeholder="Procure por jogador, vídeo ou campeonato...">
+                    <input type="text" id="pesquisa" placeholder="Procure por Mbappé, Yamal, Sidney, Bola de Ouro, FIFA...">
+                    <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                        <option value="todos">Todas as categorias</option>
+                        <option value="jogadores">Jogadores</option>
+                        <option value="videos">Vídeos e Gols</option>
+                        <option value="premiacao">Bola de Ouro</option>
+                        <option value="rankings">Rankings</option>
+                        <option value="jogos">Jogos do Dia</option>
+                    </select>
                     <button type="button" id="botao-pesquisar">Buscar</button>
+                    <button type="button" id="limpar-pesquisa" style="background: #475569;">Limpar</button>
                 </div>
-                <p id="resultado-pesquisa"></p>
+
+                <!-- Contêiner onde o JavaScript exibe os resultados encontrados ou aviso de ausência. -->
+                <div id="resultado-pesquisa" class="resultados-busca"></div>
             </div>
         </section>
 
-        <!-- secao do video do sidney -->
+        <!-- Seção multimídia com reprodutor de vídeo HTML5 para o lance do Sidney e mensagem de fallback/erro. -->
         <section class="secao" id="gol-sidney">
             <h2>Gol em Destaque</h2>
             <p class="descricao">Acompanhe este lance especial.</p>
-            
+
             <div class="card">
+                <!-- Player de vídeo com controles nativos e carregamento de metadados. -->
                 <video id="videoGol" controls preload="metadata">
                     <source src="Gol Sidney.mp4" type="video/mp4">
                     Seu navegador não conseguiu abrir esse vídeo.
@@ -73,7 +95,7 @@
             </div>
         </section>
 
-        <!-- lista de jogos do dia -->
+        <!-- Seção preenchida dinamicamente via JavaScript com os confrontos do dia. -->
         <section class="secao" id="jogos">
             <h2>Jogos de hoje</h2>
             <p class="descricao">Confira as principais partidas e atualizações em tempo real.</p>
@@ -85,35 +107,39 @@
             <p id="aviso"></p>
         </section>
 
-        <!-- lista de tarefas do torcedor -->
+        <!-- Seção de lista de tarefas do torcedor com formulário de adição e lista persistida em localStorage. -->
         <section class="secao" id="tarefas">
             <h2>Minha lista de tarefas</h2>
-            <p class="descricao">Anote o que você precisa fazer para não perder nenhum lance.</p>
+            <p class="descricao">Anote o que você precisa fazer para não perder nenhum lance (salvo automaticamente).</p>
 
-            <div class="linha">
+            <form id="form-tarefa" class="linha">
                 <input type="text" id="nova-tarefa" placeholder="Digite uma tarefa (ex: Assistir final da Champions)...">
-                <button id="adicionar-tarefa" type="button">Adicionar</button>
-            </div>
+                <button id="adicionar-tarefa" type="submit">Adicionar</button>
+            </form>
 
+            <!-- Lista não ordenada alimentada dinamicamente com itens e botões de remoção. -->
             <ul id="lista-tarefas"></ul>
         </section>
 
-        <!-- formulario 1: cadastro de usuario -->
+        <!-- Formulário de cadastro/login com campos de nome, e-mail e senha (mínimo 6 caracteres) e botão de sair. -->
         <section class="secao" id="cadastro">
             <h2>Faça seu cadastro</h2>
             <p class="descricao">Cadastre-se para liberar o acesso ao Mural da Corneta e debater no site!</p>
 
             <form id="form-cadastro" class="formulario-estilizado">
+                <!-- Campo para nome ou apelido exibido nas mensagens do mural. -->
                 <div class="campo-form">
                     <label for="nome">Nome ou Apelido de Torcedor</label>
                     <input type="text" id="nome" placeholder="Ex: Torcedor Raiz" required>
                 </div>
 
+                <!-- Campo de e-mail para identificação do usuário. -->
                 <div class="campo-form">
                     <label for="email">E-mail</label>
                     <input type="email" id="email" placeholder="seu@email.com" required>
                 </div>
 
+                <!-- Campo de senha com validação HTML5 de tamanho mínimo de 6 caracteres. -->
                 <div class="campo-form">
                     <label for="senha">Senha</label>
                     <input type="password" id="senha" placeholder="Crie uma senha (mín. 6 caracteres)" minlength="6" required>
@@ -122,48 +148,70 @@
                 <button type="submit" class="botao-principal">Cadastrar / Entrar</button>
                 <p id="mensagem-cadastro"></p>
 
-                <!-- botao de sair que esconde no login -->
+                <!-- Botão exibido apenas quando o usuário está autenticado para encerrar a sessão. -->
                 <button type="button" id="botao-sair" style="display: none; background: #e11d48; margin-top: 15px; width: 100%;">Sair da conta</button>
             </form>
         </section>
 
-        <!-- formulario 2: mural da corneta e assistente ia -->
+        <!-- Área interativa do Mural da Corneta e simulador do assistente FaveroSS IA, bloqueada sem login. -->
         <section class="secao" id="modo-ia">
             <h2>🎙️ Mural da Corneta & IA FaveroSS</h2>
             <p class="descricao">Debate com a galera e tire dúvidas com o nosso assistente de futebol!</p>
 
             <div class="chat">
+                <!-- Histórico de mensagens trocadas no mural e com a IA. -->
                 <div id="conversa">
                     <div class="resposta">
                         <p><b>FaveroSS Bot:</b> Salve torcedor! Mande sua corneta ou pergunte algo pra IA sobre futebol!</p>
                     </div>
                 </div>
 
-                <!-- aviso de bloqueio sem login -->
+                <!-- Aviso exibido enquanto o visitante não realiza cadastro/login. -->
                 <div id="aviso-bloqueio" style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; padding: 15px; border-radius: 9px; margin-bottom: 15px; text-align: center;">
                     <p style="margin: 0; font-weight: 600; color: #d97706;">🔒 O Mural está bloqueado. Faça o seu cadastro acima para enviar mensagens!</p>
                 </div>
 
-                <!-- inputs de envio da corneta e ia -->
-                <div class="linha" id="caixa-envio-corneta" style="display: none;">
+                <!-- Controles de envio liberados após login para publicar corneta ou consultar a IA. -->
+                <form class="linha" id="caixa-envio-corneta" style="display: none;">
                     <input type="text" id="pergunta" placeholder="Digite sua corneta ou dúvida...">
                     <button id="enviar-pergunta" type="button">Cornetar! 📢</button>
                     <button id="enviar-ia" type="button" style="background: #2563eb;">Perguntar pra IA 🤖</button>
-                </div>
+                </form>
             </div>
         </section>
     </main>
 
-    <!-- rodape do site -->
+    <!-- Janela modal com resumo das seções do site e atalhos de navegação. -->
+    <div id="modal-destaque" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="titulo-modal">
+        <div class="modal-box">
+            <div class="modal-topo">
+                <h2 id="titulo-modal">🏆 Resumo dos Destaques FaveroSS</h2>
+                <button type="button" id="fechar-modal" aria-label="Fechar modal">✕</button>
+            </div>
+            <p>Confira os principais conteúdos disponíveis no portal:</p>
+            <ul class="lista-modal">
+                <li><strong>Jogadores:</strong> Mbappé, Lamine Yamal, Kvaratskhelia e Raphinha.</li>
+                <li><strong>Bola de Ouro 2026:</strong> Destaque completo com números da temporada.</li>
+                <li><strong>Gols Históricos:</strong> Lances marcantes em vídeo.</li>
+                <li><strong>Rankings:</strong> FIFA, IFFHS e tabelas de campeonatos.</li>
+            </ul>
+            <div class="modal-acoes">
+                <a class="botao" href="jogadores.html">Ir para Jogadores</a>
+                <button type="button" id="fechar-modal-secundario" style="background: #475569;">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé com identidade do portal, link para o repositório GitHub e ano atualizado via JavaScript. -->
     <footer>
         <div class="footer-conteudo">
             <p class="logo">⚽ Favero<span>SS</span></p>
-            <p>Feito por quem é apaixonado por futebol.</p>
+            <p>Feito por quem é apaixonado por futebol. | <a href="https://github.com/Faveroooo" target="_blank" rel="noopener">GitHub do Projeto</a></p>
             <p>© <span id="ano"></span> FaveroSS - Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- arquivo js principal -->
+    <!-- Importa o script principal com interatividade, armazenamento local e validações. -->
     <script src="script.js"></script>
 </body>
 </html>

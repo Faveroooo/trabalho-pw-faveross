@@ -1,46 +1,48 @@
-/* Fonte poppins do google */
+/* Importa a família tipográfica Poppins do Google Fonts nos pesos 400 a 800 para padronizar títulos e textos. */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* Variaveis do tema claro */
+/* Define as variáveis CSS globais (custom properties) do tema claro no seletor :root. */
 :root {
-    --fundo: #f1f4f8;
-    --cartao: #ffffff;
-    --texto: #172033;
-    --destaque: #087f5b;
-    --destaque-hover: #066649;
-    --borda: #dce3eb;
-    --sombra: 0 5px 18px rgba(0, 0, 0, 0.07);
+    --fundo: #f1f4f8; /* Cor de fundo geral da página no tema claro */
+    --cartao: #ffffff; /* Cor de fundo dos cartões, cabeçalho, seções e rodapé */
+    --texto: #172033; /* Cor principal dos textos para alto contraste */
+    --destaque: #087f5b; /* Cor verde esmeralda de destaque para botões, logo e bordas ativas */
+    --destaque-hover: #066649; /* Tom mais escuro de verde ao passar o mouse sobre botões e links interativos */
+    --borda: #dce3eb; /* Cor sutil das bordas que delimitam cartões e campos de formulário */
+    --sombra: 0 5px 18px rgba(0,0,0,0.07); /* Sombra suave deslocada 5px na vertical com 18px de desfoque */
 }
 
-/* Variaveis do tema escuro */
+/* Altera as variáveis globais quando a classe .escuro é aplicada ao elemento body via JavaScript. */
 body.escuro {
-    --fundo: #10151d;
-    --cartao: #1b2430;
-    --texto: #f1f5f9;
-    --destaque: #4ade80;
-    --destaque-hover: #22c55e;
-    --borda: #354151;
-    --sombra: 0 5px 18px rgba(0, 0, 0, 0.2);
+    --fundo: #10151d; /* Fundo escuro azulado para reduzir fadiga visual */
+    --cartao: #1b2430; /* Superfície elevada dos cartões no modo escuro */
+    --texto: #f1f5f9; /* Texto claro para leitura confortável sobre fundo escuro */
+    --destaque: #4ade80; /* Verde mais luminoso para manter contraste no modo escuro */
+    --destaque-hover: #22c55e; /* Variação de hover do verde no modo escuro */
+    --borda: #354151; /* Borda discreta adaptada ao tema escuro */
+    --sombra: 0 5px 18px rgba(0,0,0,0.2); /* Sombra mais pronunciada para separar camadas no escuro */
 }
 
-/* Reset simples */
+/* Aplica border-box a todos os elementos e pseudo-elementos para incluir padding e border no cálculo de largura/altura. */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+/* Ativa rolagem suave ao clicar em links âncora internos (como #jogos). */
 html {
     scroll-behavior: smooth;
 }
 
+/* Configura o corpo da página sem margens externas, com cores dinâmicas, fonte Poppins e transição suave de 0.25s. */
 body {
     margin: 0;
     background: var(--fundo);
     color: var(--texto);
     font-family: 'Poppins', Arial, sans-serif;
-    transition: background 0.25s, color 0.25s;
+    transition: 0.25s;
 }
 
-/* Estilo do menu topo */
+/* Mantém o cabeçalho fixo no topo da janela (position: sticky; top: 0) com flexbox e quebra de linha responsiva. */
 header {
     background: var(--cartao);
     border-bottom: 1px solid var(--borda);
@@ -55,6 +57,7 @@ header {
     z-index: 1000;
 }
 
+/* Estiliza o logotipo textual com peso extra-bold (800) e sem sublinhado. */
 .logo {
     color: var(--destaque);
     font-size: 24px;
@@ -62,10 +65,12 @@ header {
     text-decoration: none;
 }
 
+/* Destaca a segunda parte da marca ("SS") na cor principal de texto. */
 .logo span {
     color: var(--texto);
 }
 
+/* Organiza os links de navegação em linha horizontal com espaçamento de 20px e quebra automática em telas estreitas. */
 nav {
     display: flex;
     align-items: center;
@@ -73,24 +78,27 @@ nav {
     flex-wrap: wrap;
 }
 
+/* Define aparência tipográfica e transição de cor dos links do menu. */
 nav a {
     color: var(--texto);
     text-decoration: none;
     font-weight: 600;
-    transition: color 0.2s;
+    transition: 0.2s;
 }
 
+/* Realça o link da página atual (.ativo) ou sob o cursor (:hover) com a cor de destaque. */
 nav a:hover, nav a.ativo {
     color: var(--destaque);
 }
 
+/* Agrupa o botão de tema e a exibição da data no canto superior direito. */
 .topo-botoes {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Botoes gerais do site */
+/* Padroniza botões e links com classe .botao usando bordas arredondadas de 9px e cursor de clique. */
 button, .botao {
     background: var(--destaque);
     color: white;
@@ -101,23 +109,24 @@ button, .botao {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    display: inline-block;
     text-decoration: none;
-    transition: background 0.2s, transform 0.1s;
+    transition: 0.2s;
 }
 
+/* Eleva levemente o botão (-1px no eixo Y) e escurece o fundo ao passar o mouse. */
 button:hover, .botao:hover {
     background: var(--destaque-hover);
     transform: translateY(-1px);
 }
 
-/* Conteudo principal */
+/* Centraliza o conteúdo principal com largura relativa de 88% e limite máximo de 1150px. */
 main {
     width: 88%;
     max-width: 1150px;
     margin: 30px auto;
 }
 
+/* Estiliza cada seção principal como um painel em cartão com bordas de 18px e preenchimento interno de 35px. */
 .secao {
     background: var(--cartao);
     border: 1px solid var(--borda);
@@ -125,10 +134,9 @@ main {
     padding: 35px;
     margin-bottom: 45px;
     box-shadow: var(--sombra);
-    scroll-margin-top: 30px;
 }
 
-/* Banner de entrada */
+/* Configura o banner inicial com altura mínima de 390px, gradiente escuro sobre imagem de fundo e alinhamento vertical. */
 .banner {
     min-height: 390px;
     padding: 55px 35px;
@@ -137,14 +145,16 @@ main {
     align-items: center;
     color: white;
     margin-bottom: 45px;
-    background: linear-gradient(90deg, rgba(0, 20, 15, 0.88), rgba(0, 20, 15, 0.55)), url("Captura de tela 2026-10-19 114739.png") center / cover no-repeat;
+    background: linear-gradient(90deg, rgba(0,20,15,0.88), rgba(0,20,15,0.55)), url("Captura de tela 2026-10-19 114739.png") center / cover no-repeat;
     box-shadow: var(--sombra);
 }
 
+/* Limita a largura da coluna de texto do banner para manter boa legibilidade de linha. */
 .banner-conteudo {
     max-width: 650px;
 }
 
+/* Formata o selo superior do banner em caixa alta com espaçamento entre letras de 2px. */
 .etiqueta {
     font-size: 12px;
     letter-spacing: 2px;
@@ -152,126 +162,87 @@ main {
     text-transform: uppercase;
 }
 
+/* Aplica tipografia fluida (clamp) ao título principal do banner conforme a largura da tela. */
 .banner h1 {
     font-size: clamp(32px, 5vw, 50px);
     line-height: 1.15;
     margin: 15px 0;
 }
 
+/* Define espaçamento entre linhas e margem inferior no parágrafo do banner. */
 .banner p {
     line-height: 1.8;
     margin-bottom: 25px;
 }
 
-h1 { font-size: clamp(28px, 4vw, 38px); margin-top: 0; }
-h2 { font-size: 26px; margin-top: 0; margin-bottom: 10px; }
-p { line-height: 1.7; }
-.descricao { opacity: 0.8; margin-bottom: 25px; }
+/* Define escala responsiva para títulos h1 das páginas internas. */
+h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    margin-top: 0;
+}
 
-/* Cards de conteudo */
+/* Define tamanho de fonte de 26px e margem inferior para subtítulos h2. */
+h2 {
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* Garante altura de linha de 1.7 para facilitar a leitura dos parágrafos. */
+p {
+    line-height: 1.7;
+}
+
+/* Suaviza a opacidade (0.8) e define margem inferior dos textos descritivos de seção. */
+.descricao {
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+/* Estiliza cartões individuais com borda de 13px, sombra e transição de elevação. */
 .card {
     background: var(--cartao);
     border: 1px solid var(--borda);
     border-radius: 13px;
     padding: 20px;
     box-shadow: var(--sombra);
-    transition: transform 0.2s;
+    transition: 0.2s;
 }
 
-.card:hover { transform: translateY(-3px); }
+/* Desloca o cartão 3px para cima ao passar o mouse para indicar interatividade. */
+.card:hover {
+    transform: translateY(-3px);
+}
 
+/* Cria grade CSS Grid responsiva com colunas automáticas de no mínimo 240px e gap de 20px. */
 .jogos, .gols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
 }
 
+/* Padroniza fotos dos cartões com largura total, altura fixa de 250px e corte proporcional via object-fit: cover. */
 .foto-card {
     display: block;
     width: 100%;
     height: 250px;
     object-fit: cover;
-    object-position: center top;
     border-radius: 10px;
     margin-bottom: 15px;
 }
 
-/* Card da Bola de Ouro */
-.premio-destaque {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    align-items: center;
-}
-
-.premio-imagem {
-    flex: 1;
-    min-width: 280px;
-    position: relative;
-}
-
-.premio-imagem img {
-    width: 100%;
-    border-radius: 14px;
-    box-shadow: var(--sombra);
-}
-
-.etiqueta-vencedor {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: #f59e0b;
-    color: white;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 0.85rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-.premio-info { flex: 1.5; min-width: 280px; }
-
-.clube-premio {
-    color: var(--destaque);
-    font-weight: 600;
-    margin-top: -5px;
-    margin-bottom: 15px;
-}
-
-.estatisticas-bola-ouro {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin: 20px 0;
-}
-
-.stat-card {
-    background: var(--fundo);
-    padding: 12px;
-    border-radius: 10px;
-    text-align: center;
-    border: 1px solid var(--borda);
-}
-
-.stat-numero {
-    display: block;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: var(--destaque);
-}
-
-.stat-legenda { font-size: 0.8rem; opacity: 0.8; }
-
-/* Formuarios e campos de texto */
+/* Alinha campos de entrada e botões em linha flexível com espaçamento de 12px e quebra em telas pequenas. */
 .linha, .input-grupo-pesquisa {
     display: flex;
     gap: 12px;
     margin-bottom: 15px;
+    flex-wrap: wrap;
 }
 
-input[type="text"], input[type="email"], input[type="password"] {
+/* Estiliza campos de texto, e-mail, senha e seleção com bordas arredondadas, preenchimento interno e cores do tema. */
+input[type="text"], input[type="email"], input[type="password"], select {
     flex: 1;
-    width: 100%;
+    min-width: 180px;
     padding: 12px 16px;
     border: 1px solid var(--borda);
     background: var(--fundo);
@@ -280,13 +251,15 @@ input[type="text"], input[type="email"], input[type="password"] {
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: 0.2s;
 }
 
-input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+/* Destaca a borda do campo quando ele recebe foco (:focus) usando a cor --destaque. */
+input:focus, select:focus {
     border-color: var(--destaque);
 }
 
+/* Posiciona rótulos de formulário em bloco com peso médio (500) e espaçamento vertical. */
 form label {
     display: block;
     font-weight: 500;
@@ -295,13 +268,33 @@ form label {
     margin-top: 15px;
 }
 
-/* Lista de tarefas */
+/* Organiza os itens retornados pela busca em coluna com espaçamento vertical de 10px. */
+.resultados-busca {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Distribui título/descrição à esquerda e botão de ação à direita em cada resultado de busca. */
+.item-resultado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    background: var(--fundo);
+}
+
+/* Remove marcadores padrão de lista e zera o padding da lista de tarefas. */
 ul#lista-tarefas {
     list-style: none;
     padding: 0;
     margin-top: 15px;
 }
 
+/* Estiliza cada item da lista de tarefas como uma linha flexível com texto e botão alinhados nas extremidades. */
 ul#lista-tarefas li {
     background: var(--fundo);
     padding: 12px 16px;
@@ -313,6 +306,7 @@ ul#lista-tarefas li {
     align-items: center;
 }
 
+/* Garante que reprodutores de vídeo ocupem 100% da largura do cartão com fundo preto e cantos arredondados. */
 video {
     display: block;
     width: 100%;
@@ -321,7 +315,7 @@ video {
     margin-bottom: 15px;
 }
 
-/* Caixa do Mural da Corneta e IA */
+/* Define a área externa do chat/mural com fundo contrastante e borda de 12px. */
 .chat {
     background: var(--fundo);
     border: 1px solid var(--borda);
@@ -329,6 +323,7 @@ video {
     padding: 20px;
 }
 
+/* Limita a altura da janela de mensagens a 250px com rolagem vertical automática quando exceder o limite. */
 #conversa {
     min-height: 80px;
     max-height: 250px;
@@ -337,6 +332,7 @@ video {
     padding-right: 5px;
 }
 
+/* Estiliza cada balão/linha de mensagem exibida no mural da corneta ou na resposta da IA. */
 .resposta {
     background: var(--cartao);
     padding: 10px 14px;
@@ -345,7 +341,58 @@ video {
     margin-bottom: 8px;
 }
 
-/*
+/* Cria camada de sobreposição escura em tela cheia para o modal, oculta por padrão (display: none). */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+/* Exibe o modal centralizado quando a classe .aberto é adicionada via JavaScript. */
+.modal-backdrop.aberto {
+    display: flex;
+}
+
+/* Estiliza a caixa interna do modal com largura máxima de 520px e superfície do cartão. */
+.modal-box {
+    background: var(--cartao);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: var(--sombra);
+}
+
+/* Alinha título e botão de fechar no topo do modal. */
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Define espaçamento interno e altura de linha para a lista de tópicos dentro do modal. */
+.lista-modal {
+    padding-left: 18px;
+    line-height: 1.7;
+}
+
+/* Agrupa botões de ação do modal com espaçamento de 12px e quebra de linha se necessário. */
+.modal-acoes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+/* Formata o rodapé centralizado com borda superior e tamanho de fonte de 13px. */
 footer {
     padding: 25px;
     text-align: center;
@@ -354,18 +401,77 @@ footer {
     font-size: 13px;
 }
 
-#form-cadastro button[type="submit"],
-#form-cadastro .botao-principal {
+/* Destaca links dentro do rodapé com a cor --destaque e peso semibold (600). */
+footer a {
+    color: var(--destaque);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Faz o botão principal de envio do formulário de cadastro ocupar 100% da largura com margem superior de 25px. */
+#form-cadastro button[type="submit"], #form-cadastro .botao-principal {
     margin-top: 25px;
     width: 100%;
 }
 
-/* Ajustes para telas menores */
+/* Posiciona o banner flutuante no canto inferior direito, inicialmente deslocado para fora da tela (translateY(120%)). */
+#banner-alerta {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--cartao);
+    color: var(--texto);
+    border: 2px solid var(--destaque);
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;
+    transform: translateY(120%);
+    transition: transform 0.3s ease-in-out;
+    font-weight: 500;
+}
+
+/* Traz o banner flutuante para a posição visível quando a classe .mostrar está ativa. */
+#banner-alerta.mostrar {
+    transform: translateY(0);
+}
+
+/* Remove fundo e borda do botão de fechar ("✕") dentro do banner flutuante. */
+#banner-alerta button {
+    background: transparent;
+    color: var(--texto);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Adapta cabeçalho, navegação, largura do main e altura do banner em telas até 650px de largura. */
 @media (max-width: 650px) {
-    header { flex-direction: column; align-items: stretch; text-align: center; }
-    nav { justify-content: center; gap: 15px; }
-    .topo-botoes { justify-content: center; }
-    main { width: 92%; }
-    .banner { min-height: 320px; padding: 35px 20px; }
-    .estatisticas-bola-ouro { grid-template-columns: 1fr; }
+    header {
+        flex-direction: column; /* Empilha logo, menu e botões verticalmente no mobile */
+        align-items: stretch;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center; /* Centraliza os links de navegação */
+        gap: 15px;
+    }
+
+    .topo-botoes {
+        justify-content: center; /* Centraliza botão de tema e data */
+    }
+
+    main {
+        width: 92%; /* Amplia a área útil horizontal em telas pequenas */
+    }
+
+    .banner {
+        min-height: 320px; /* Reduz altura mínima do banner no celular */
+        padding: 35px 20px; /* Ajusta preenchimento interno lateral */
+    }
 }

@@ -1,20 +1,26 @@
 <!DOCTYPE html>
+<!-- Página de rankings de seleções, clubes e tabelas de campeonatos. -->
 <html lang="pt-BR">
 <head>
+    <!-- Codificação UTF-8. -->
     <meta charset="UTF-8">
+    <!-- Configuração de responsividade para telas móveis e grandes. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da aba do navegador. -->
     <title>Rankings - FaveroSS</title>
-    <!-- Ícone da aba do navegador -->
+    <!-- Ícone da aba do navegador. -->
     <link rel="icon" type="image/webp" href="uefa-champions-league.webp">
-    <!-- Arquivo de estilos visuais -->
+    <!-- Folha de estilos principal do portal. -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Cabeçalho fixo com o menu de navegação e botão de tema -->
+<!-- Cabeçalho fixo com logotipo, menu de navegação e botão de tema. -->
 <header>
+    <!-- Logotipo com link para a página inicial. -->
     <a class="logo" href="index.html">⚽ Favero<span>SS</span></a>
 
+    <!-- Menu de navegação destacando "Rankings" como aba ativa (.ativo). -->
     <nav>
         <a href="index.html">Início</a>
         <a href="jogadores.html">Jogadores</a>
@@ -23,15 +29,16 @@
         <a href="rank.html" class="ativo">Rankings</a>
     </nav>
 
+    <!-- Botão de alternância de tema claro/escuro. -->
     <button id="tema" type="button">☀️ Claro</button>
 </header>
 
-<!-- Seção principal com os links e tabelas de classificação -->
+<!-- Seção principal com cartões explicativos e links externos para consultas oficiais. -->
 <main class="secao">
     <h1>Rankings do futebol</h1>
     <p class="descricao">Consulte classificações de seleções e clubes.</p>
 
-    <!-- Card de Ranking da FIFA -->
+    <!-- Card 1: Classificação mundial de seleções masculinas da FIFA. -->
     <section class="card" style="margin-bottom: 20px;">
         <h2>Ranking mundial de seleções</h2>
         <p>O ranking da FIFA organiza as seleções masculinas de acordo com os resultados internacionais e o sistema de pontuação utilizado pela entidade.</p>
@@ -40,7 +47,7 @@
         </a>
     </section>
 
-    <!-- Card de Ranking da IFFHS -->
+    <!-- Card 2: Classificação internacional de clubes da IFFHS. -->
     <section class="card" style="margin-bottom: 20px;">
         <h2>Ranking internacional de clubes</h2>
         <p>Existem diferentes classificações de clubes que consideram resultados, títulos e desempenho em competições.</p>
@@ -49,7 +56,7 @@
         </a>
     </section>
 
-    <!-- Card de Tabelas de Campeonatos -->
+    <!-- Card 3: Tabelas de pontos, vitórias, empates, derrotas e saldo de gols. -->
     <section class="card">
         <h2>Tabelas dos campeonatos</h2>
         <p>As tabelas mostram a posição dos times, pontos, vitórias, empates, derrotas e saldo de gols.</p>
@@ -59,12 +66,12 @@
     </section>
 </main>
 
-<!-- Rodapé padrão da página -->
+<!-- Rodapé com direitos autorais e link para o repositório GitHub. -->
 <footer>
-    <p>FaveroSS - Futebol © 2026</p>
+    <p>FaveroSS - Futebol © 2026 | <a href="https://github.com/Faveroooo" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
-<!-- Script de comportamento -->
+<!-- Script principal do site. -->
 <script src="script.js"></script>
 </body>
 </html>

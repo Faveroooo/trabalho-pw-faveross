@@ -1,20 +1,26 @@
 <!DOCTYPE html>
+<!-- Página de gols históricos com reprodutores de vídeo e contexto dos lances. -->
 <html lang="pt-BR">
 <head>
+    <!-- Codificação UTF-8 para caracteres especiais e acentuação. -->
     <meta charset="UTF-8">
+    <!-- Adaptação de escala para dispositivos móveis e desktops. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da aba do navegador. -->
     <title>Gols Históricos - FaveroSS</title>
-    <!-- Ícone da aba do navegador -->
+    <!-- Ícone da aba do navegador. -->
     <link rel="icon" type="image/webp" href="uefa-champions-league.webp">
-    <!-- Arquivo de estilos visuais -->
+    <!-- Folha de estilos principal. -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Cabeçalho fixo com o menu de navegação e botão de tema -->
+<!-- Cabeçalho fixo com logotipo, menu principal e botão de tema. -->
 <header>
+    <!-- Link para a página inicial. -->
     <a class="logo" href="index.html">⚽ Favero<span>SS</span></a>
 
+    <!-- Menu de navegação destacando a aba ativa "Gols Históricos". -->
     <nav>
         <a href="index.html">Início</a>
         <a href="jogadores.html">Jogadores</a>
@@ -23,22 +29,25 @@
         <a href="rank.html">Rankings</a>
     </nav>
 
+    <!-- Botão para alternar entre tema claro e escuro. -->
     <button id="tema" type="button">☀️ Claro</button>
 </header>
 
-<!-- Seção principal contendo os vídeos de lances inesquecíveis -->
+<!-- Conteúdo principal com galeria de vídeos em grade responsiva (.gols). -->
 <main class="secao">
     <h1>Gols que ficaram na história</h1>
     <p class="descricao">Alguns lances marcantes e inesquecíveis que os fãs de futebol não esquecem.</p>
-
     <div class="gols">
-        <!-- Vídeo e descrição do gol do Mbappé -->
+
+        <!-- Card de vídeo 1: Gol de Mbappé na final da Copa do Mundo de 2022. -->
         <article class="card">
+            <!-- Player nativo com controles de reprodução, pausa e volume. -->
             <video controls preload="metadata">
                 <source src="Mbappé.mp4" type="video/mp4">
                 Seu navegador não conseguiu abrir esse vídeo.
             </video>
 
+            <!-- Informações textuais sobre competição e contexto histórico do lance. -->
             <div class="card-info">
                 <h2>Mbappé contra a Argentina</h2>
                 <p class="clube">Final da Copa do Mundo de 2022</p>
@@ -51,13 +60,15 @@
             </div>
         </article>
 
-        <!-- Vídeo e descrição da bicicleta do Cristiano Ronaldo -->
+        <!-- Card de vídeo 2: Gol de bicicleta de Cristiano Ronaldo na Champions League. -->
         <article class="card">
+            <!-- Player nativo com controles de reprodução e carregamento de metadados. -->
             <video controls preload="metadata">
                 <source src="CR7.mp4" type="video/mp4">
                 Seu navegador não conseguiu abrir esse vídeo.
             </video>
 
+            <!-- Informações textuais sobre torneio e repercussão do gol. -->
             <div class="card-info">
                 <h2>A bicicleta de Cristiano Ronaldo</h2>
                 <p class="clube">UEFA Champions League</p>
@@ -71,12 +82,12 @@
     </div>
 </main>
 
-<!-- Rodapé padrão da página -->
+<!-- Rodapé institucional com ano e link para o GitHub. -->
 <footer>
-    <p>FaveroSS - Futebol © 2026</p>
+    <p>FaveroSS - Futebol © 2026 | <a href="https://github.com/Faveroooo" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
-<!-- Script de comportamento -->
+<!-- Script principal do site. -->
 <script src="script.js"></script>
 </body>
 </html>

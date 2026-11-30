@@ -1,20 +1,26 @@
 <!DOCTYPE html>
+<!-- Página dedicada aos jogadores em destaque com idioma pt-BR. -->
 <html lang="pt-BR">
 <head>
+    <!-- Codificação de caracteres UTF-8. -->
     <meta charset="UTF-8">
+    <!-- Configuração de responsividade para diferentes tamanhos de tela. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da aba para a seção de jogadores. -->
     <title>Jogadores - FaveroSS</title>
-    <!-- Ícone da aba do navegador -->
+    <!-- Ícone da aba do navegador. -->
     <link rel="icon" type="image/webp" href="uefa-champions-league.webp">
-    <!-- Arquivo de estilos visuais -->
+    <!-- Folha de estilos compartilhada do projeto. -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Cabeçalho fixo com o menu de navegação e botão de tema -->
+<!-- Cabeçalho fixo com logotipo, menu de navegação e alternador de tema. -->
 <header>
+    <!-- Logotipo com link para a página inicial. -->
     <a class="logo" href="index.html">⚽ Favero<span>SS</span></a>
 
+    <!-- Links de navegação marcando "Jogadores" como página ativa (.ativo). -->
     <nav>
         <a href="index.html">Início</a>
         <a href="jogadores.html" class="ativo">Jogadores</a>
@@ -23,16 +29,18 @@
         <a href="rank.html">Rankings</a>
     </nav>
 
+    <!-- Botão de alternância entre tema claro e escuro gerenciado pelo script.js. -->
     <button id="tema" type="button">☀️ Claro</button>
 </header>
 
-<!-- Seção principal com a vitrine de jogadores em destaque -->
+<!-- Área principal com título introdutório e grade de cartões de atletas. -->
 <main class="secao">
     <h1>Jogadores em destaque</h1>
     <p class="descricao">Conheça alguns jogadores importantes do futebol atual.</p>
 
+    <!-- Grade responsiva (.jogos) que distribui os cards dos jogadores. -->
     <div class="jogos">
-        <!-- Card individual do Mbappé -->
+        <!-- Card 1: Kylian Mbappé com foto, descrição e link externo para o Transfermarkt. -->
         <article class="card">
             <img class="foto-card" src="Mbappé.webp" alt="Kylian Mbappé">
             <h2>Mbappé</h2>
@@ -40,7 +48,7 @@
             <a class="botao" href="https://www.transfermarkt.com.br/kylian-mbappe/profil/spieler/342229" target="_blank" rel="noopener">Ver perfil e estatísticas</a>
         </article>
 
-        <!-- Card individual do Lamine Yamal -->
+        <!-- Card 2: Lamine Yamal com foto, descrição e link externo para o Transfermarkt. -->
         <article class="card">
             <img class="foto-card" src="Yamal.webp" alt="Lamine Yamal">
             <h2>Yamal</h2>
@@ -48,7 +56,7 @@
             <a class="botao" href="https://www.transfermarkt.com.br/lamine-yamal/profil/spieler/937958" target="_blank" rel="noopener">Ver perfil e estatísticas</a>
         </article>
 
-        <!-- Card individual do Kvaratskhelia -->
+        <!-- Card 3: Khvicha Kvaratskhelia com foto, descrição e link externo para o Transfermarkt. -->
         <article class="card">
             <img class="foto-card" src="Kvaratskhelia.avif" alt="Khvicha Kvaratskhelia">
             <h2>Kvaratskhelia</h2>
@@ -56,7 +64,7 @@
             <a class="botao" href="https://www.transfermarkt.com.br/khvicha-kvaratskhelia/profil/spieler/502670" target="_blank" rel="noopener">Ver perfil e estatísticas</a>
         </article>
 
-        <!-- Card individual do Raphinha -->
+        <!-- Card 4: Raphinha com foto, descrição e link externo para o Transfermarkt. -->
         <article class="card">
             <img class="foto-card" src="Raphinha.png" alt="Raphinha">
             <h2>Raphinha</h2>
@@ -66,12 +74,12 @@
     </div>
 </main>
 
-<!-- Rodapé padrão da página -->
+<!-- Rodapé com copyright e acesso ao repositório do projeto no GitHub. -->
 <footer>
-    <p>FaveroSS - Futebol © 2026</p>
+    <p>FaveroSS - Futebol © 2026 | <a href="https://github.com/Faveroooo" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
-<!-- Script de comportamento -->
+<!-- Script de comportamento global (tema claro/escuro). -->
 <script src="script.js"></script>
 </body>
 </html>
