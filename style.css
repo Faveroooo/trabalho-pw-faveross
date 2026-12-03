@@ -199,6 +199,91 @@ p {
     margin-bottom: 25px;
 }
 
+/* Organiza o bloco principal da Bola de Ouro em grade responsiva. */
+.premio-destaque {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+/* Estiliza o bloquinho da imagem e etiqueta do vencedor da Bola de Ouro. */
+.premio-imagem {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+/* Ajusta a foto do vencedor dentro do bloquinho com corte proporcional. */
+.premio-imagem img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Formata o selo de vencedor abaixo/dentro do bloquinho da imagem. */
+.etiqueta-vencedor {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--destaque);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+/* Estiliza o bloquinho com nome, clube, justificativa e estatísticas da Bola de Ouro. */
+.premio-info {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+/* Destaca o clube e seleção na seção da Bola de Ouro. */
+.clube-premio {
+    font-weight: 600;
+    color: var(--destaque);
+    margin-top: 0;
+}
+
+/* Organiza os cartões numéricos da Bola de Ouro em grade responsiva. */
+.estatisticas-bola-ouro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* Estiliza cada bloquinho de estatística (gols, assistências, jogos). */
+.stat-card {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+/* Destaca o número principal de cada estatística. */
+.stat-numero {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--destaque);
+}
+
+/* Formata a legenda abaixo do número de estatística. */
+.stat-legenda {
+    display: block;
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
 /* Estiliza cartões individuais com borda de 13px, sombra e transição de elevação. */
 .card {
     background: var(--cartao);
